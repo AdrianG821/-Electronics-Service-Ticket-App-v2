@@ -1,0 +1,40 @@
+﻿<Page x:Class="ServiceProject.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ServiceProject"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="LoginPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold">Login to your account</TextBlock>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0 50 0 0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+
+            </Grid.RowDefinitions>
+
+            <TextBox Grid.Row="0" x:Name="LoginUsernameTxtBox" Width="250" Margin="0 0 0 0" Height="20"/>
+
+            <PasswordBox Grid.Row="1" x:Name="LoginPasswordBox" Width="250" Margin="0 15 0 0" Height="20" />
+
+            <Button Grid.Row="2" x:Name="BtnLogin" Click="LoginFunction" Width="120" Content="Log to your account" Margin="0 25 0 0"/>
+
+            <Button Grid.Row="3" x:Name="BtnRegisterRedirect" Click="RedirectFunction" Width="120" Content="Register new account" Margin="0 10 0 0"/>
+
+        </Grid>
+    </Grid>
+</Page>

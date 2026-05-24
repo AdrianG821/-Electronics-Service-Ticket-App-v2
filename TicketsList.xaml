@@ -1,0 +1,85 @@
+﻿<Page x:Class="ServiceProject.TicketsList"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ServiceProject"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="TicketsList">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <DatePicker 
+                Grid.Row="0" 
+                Grid.Column="0" 
+                x:Name="ListStartDatePicker" 
+                Width="220"
+                Height="38"
+                FontSize="14"
+                Background="#0F172A"
+                Foreground="black"
+                BorderBrush="#334155"
+                BorderThickness="1"
+                Padding="8"
+                SelectedDateFormat="Short"/>
+            
+            <DatePicker 
+                Grid.Row="0" 
+                Grid.Column="1" 
+                x:Name="ListEndDatePicker"
+                Width="220"                
+                Height="38"
+                FontSize="14"
+                Background="#0F172A"
+                Foreground="black"
+                BorderBrush="#334155"
+                BorderThickness="1"
+                Padding="8"
+                SelectedDateFormat="Short"/>
+            <TextBox Grid.Row="0" Grid.Column="2" x:Name="ListIdTxtBox" Width="220" Height="20"/>
+            <ComboBox Grid.Row="1" Grid.Column="0" x:Name="ListTehnicianComboBox" Width="220" ItemsSource="{Binding TechnicianList}" DisplayMemberPath="TechnicianName" SelectedValuePath="TechnicianId" MouseEnter="FetchTechnicians" Margin="0 15 0 15" />
+            <ComboBox Grid.Row="1" Grid.Column="1" x:Name="ListStatusComboBox" Width="220" ItemsSource="{Binding StatusList}" DisplayMemberPath="StatusName" SelectedValuePath="StatusId" MouseEnter="FetchStatuses" Margin="0 15 0 15"/>
+            <TextBox Grid.Row="1" Grid.Column="2" x:Name="ListPhoneNumberTxtBox" Width="220" Height="20" Margin="0 15 0 15"/>
+            <ComboBox Grid.Row="1" Grid.Column="3" x:Name="ListPriorityComboBox" Width="220" ItemsSource="{Binding PriorityList}" DisplayMemberPath="PriorityName" SelectedValuePath="PriorityId" MouseEnter="FetchPriorities" Margin="0 15 0 15"/>
+
+            <Button Grid.Row="0" Grid.Column="3" x:Name="ListSearchBtn" Click="SearchTickets" Content="Search" Width="150" Height="30" FontSize="18"/>
+        </Grid>
+
+
+        <ListView Grid.Row="1" ItemsSource="{Binding Ticket}" x:Name="ListViewTicket" MouseDoubleClick="SelectTicket">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Id" Width="100" DisplayMemberBinding="{Binding TicketId}"/>
+                    <GridViewColumn Header="Model" Width="480" DisplayMemberBinding="{Binding TicketModel}"/>
+                    <GridViewColumn Header="Tehnician" Width="250" DisplayMemberBinding="{Binding TicketTehnician}"/>
+                    <GridViewColumn Header="Date of arrival" Width="250" DisplayMemberBinding="{Binding TicketDateOfArrival}"/>
+                    <GridViewColumn Header="Clients phone number" Width="250" DisplayMemberBinding="{Binding TicketPhoneNumber}"/>
+                    <GridViewColumn Header="Status" Width="150" DisplayMemberBinding="{Binding TicketStatus}"/>
+
+                </GridView>
+            </ListView.View>
+        </ListView>
+        
+        
+        <Button Grid.Row="2" x:Name="ListAddTicketBtn" Click="AddNewTicket" Content="Add new ticket" Width="120"/>
+    </Grid>
+</Page>

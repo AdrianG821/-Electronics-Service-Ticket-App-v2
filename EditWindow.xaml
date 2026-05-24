@@ -1,0 +1,61 @@
+﻿<Window x:Class="ServiceProject.EditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ServiceProject"
+        mc:Ignorable="d"
+        Title="EditWindow" Height="450" Width="1100">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+            <ColumnDefinition />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <!-- CLIENT VIEW -->
+        <TextBlock Text="Name" x:Name="ClientNameTxtBlock" Grid.Row="0" Grid.Column="0" FontSize="18"/>
+        <TextBox Grid.Row="0" x:Name="ClientNameTxtBox" Grid.Column="1" Width="250" FontSize="16" Text="{Binding Client.ClientName}"/>
+
+        <TextBlock Text="Address" x:Name="ClientAddressTxtBlock" Grid.Row="0" Grid.Column="2" FontSize="18"/>
+        <TextBox Grid.Row="0" x:Name="ClientAddressTxtBox" Grid.Column="3" Width="250" FontSize="16" Text="{Binding Client.ClientAddress}"/>
+
+        <TextBlock Text="Phone Number" x:Name="ClientPhoneTxtBlock" Grid.Row="1" Grid.Column="0" FontSize="18"/>
+        <TextBox Grid.Row="1" x:Name="ClientPhoneTxtBox" Grid.Column="1" Width="250" FontSize="16" Text="{Binding Client.ClientPhone}"/>
+
+        <TextBlock Text="Email" x:Name="ClientEmailTxtBlock" Grid.Row="1" Grid.Column="2" FontSize="18"/>
+        <TextBox Grid.Row="1" x:Name="ClientEmailTxtBox" Grid.Column="3" Width="250" FontSize="16" Text="{Binding Client.ClientEmail}"/>
+
+        <TextBlock Text="Active" x:Name="ClientActiveTxtBlock" Grid.Row="2" Grid.Column="0" FontSize="18"/>
+        <CheckBox Grid.Row="2" x:Name="ClientActiveCheckbox" Grid.Column="1" IsChecked="{Binding Client.ClientActive}"/>
+
+        <Button Content="Save" x:Name="ClientUpdateBtn" Click="UpdateClientDetails" Grid.Row="2" Grid.Column="2"/>
+
+
+
+
+        <TextBlock Text="Brand" x:Name="DeviceBrandTxtBlock" Grid.Row="0" Grid.Column="0" FontSize="18"/>
+        <TextBox Grid.Row="0" x:Name="DeviceBrandTxtBox" Grid.Column="1" Width="250" FontSize="16" Text="{Binding Device.DeviceBrand}"/>
+
+        <TextBlock Text="Device Type" x:Name="DeviceTypeTxtBlock" Grid.Row="0" Grid.Column="2" FontSize="18"/>
+        <ComboBox Grid.Row="0" x:Name="DeviceTypeCheckBox" Grid.Column="3" Width="250" FontSize="16" ItemsSource="{Binding Device_Type}" SelectedValue="{Binding Device.DeviceTypeId}" DisplayMemberPath="DeviceTypeName" SelectedValuePath="DeviceTypeId"/>
+
+        <TextBlock Text="Model" x:Name="DeviceModelTxtBlock" Grid.Row="1" Grid.Column="0" FontSize="18"/>
+        <TextBox Grid.Row="1" x:Name="DeviceModelTxtBox" Grid.Column="1" Width="250" FontSize="16" Text="{Binding Device.DeviceModel}"/>
+
+        <TextBlock Text="Release Year" x:Name="DeviceReleaseYearTxtBlock" Grid.Row="1" Grid.Column="2" FontSize="18"/>
+        <TextBox Grid.Row="1" x:Name="DeviceReleaseYearTxtBox" Grid.Column="3" Width="250" FontSize="16" Text="{Binding Device.DeviceRelease}"/>
+
+
+        <Button Content="Save" x:Name="DeviceUpdateBtn" Click="UpdateDeviceDetails" Grid.Row="2" Grid.Column="2"/>
+
+
+    </Grid>
+</Window>

@@ -1,0 +1,195 @@
+﻿<Page x:Class="ServiceProject.TicketsDetails"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ServiceProject"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="TicketsDetails">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <Button Grid.Row="0" Content="BACK TO LIST" Width="150" Click="BackToListFunction" HorizontalAlignment="Right" Margin="0 0 0 15"/>
+
+        <Grid Grid.Row="1" >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" FontSize="19" FontWeight="Bold">Tickets Id: <TextBlock x:Name="DetailsIdTxtBlock" Text="4"/></TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="1" FontSize="16" FontWeight="Bold" HorizontalAlignment="Right">
+                <TextBlock Text="Internal Code" VerticalAlignment="Top"/>
+                <TextBox x:Name="DetailsInternalCodeTxtBox"  Width="100" FontSize="16" Text="{Binding Ticket.TicketInternalCode}"/>
+            </TextBlock>
+        </Grid>
+
+
+        <Grid Grid.Row="2" Margin="0 15 0 0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <!--
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Internal Code" FontSize="16" FontWeight="Bold"/>
+            <TextBox Grid.Row="0" x:Name="DetailsInternalCodeTxtBox" Grid.Column="1" Width="200" FontSize="16"/>
+            -->
+
+            <TextBlock Grid.Row="0" Grid.Column="2" FontSize="16" FontWeight="Bold">
+                Device
+            </TextBlock>
+            <TextBlock Grid.Row="0" x:Name="DetailsDeviceTxtBlock" Grid.Column="3" Width="200" FontSize="16"/>
+            <TextBlock Grid.Row="0" Grid.Column="3"  Width="200" FontSize="16">
+                <Button FontSize="12" Click="OpenDevicePopUp" Content="🔍"/>
+                <TextBlock x:Name="DetailsDeviceSelectedTxtBlock"/>
+                <Button FontSize="12" Click="SelectDevice" Content="⟳"/>
+            </TextBlock>
+            <Button Grid.Row="0" Grid.Column="3" x:Name="DetailsDeviceBtn" Click="SelectDevice" Width="200" Content="Select device"/>
+
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Serial Code" FontSize="16" FontWeight="Bold"/>
+            <TextBox Grid.Row="0" Grid.Column="1" x:Name="DetailsSerialCodeTxtBox" Width="200" FontSize="16" Text="{Binding Ticket.TicketSerialNumber}"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="Technician" FontSize="16" FontWeight="Bold"/>
+            <TextBlock Grid.Row="1" Grid.Column="3"  Width="200" FontSize="16">
+                <TextBlock x:Name="DetailsTechnicianSelectedTxtBlock"/>
+                <Button FontSize="12" Click="SelectTechnician" Content="⟳"/>
+            </TextBlock>
+
+            <Button Grid.Row="1" Grid.Column="3" x:Name="DetailsTehnicianBtn" Click="SelectTechnician" Width="200" Content="Select Technician"/>
+
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Priority" FontSize="16" FontWeight="Bold"/>
+            <ComboBox Grid.Row="1" Grid.Column="1" x:Name="DetailsPriorityComboBox" ItemsSource="{Binding Priority}" SelectedValue="{Binding Ticket.TicketPriority}" DisplayMemberPath="PriorityName" SelectedValuePath="PriorityId" Width="200" />
+
+
+            <TextBlock Grid.Row="2" Grid.Column="2" Text="Client" FontSize="16" FontWeight="Bold"/>
+            <TextBlock Grid.Row="2" Grid.Column="3"  Width="200" FontSize="17" Padding="2">
+                <Button FontSize="12" Click="OpenClientPopUp" Content="🔍"/>
+                <TextBlock x:Name="DetailsClientSelectedTxtBlock" />
+                <Button FontSize="12" Click="SelectClient" Content="⟳"/>
+            </TextBlock>
+            <Button Grid.Row="2" Grid.Column="3" x:Name="DetailsClientBtn" Click="SelectClient" Width="200" Content="Choose Client"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Status" FontSize="16" FontWeight="Bold"/>
+            <ComboBox Grid.Row="2" Grid.Column="1" x:Name="DetailsStatusComboBox" ItemsSource="{Binding Status}" SelectedValue="{Binding Ticket.TicketStatus}" DisplayMemberPath="StatusName" SelectedValuePath="StatusId" Width="200" Height="22"/>
+
+            <TextBlock Grid.Row="3" Grid.Column="2" Text="Payment Method" FontSize="16" FontWeight="Bold"/>
+            <ComboBox Grid.Row="3" Grid.Column="3" x:Name="DetailsPaymentComboBox" ItemsSource="{Binding Payment}" SelectedValue="{Binding Ticket.TicketPayment}" DisplayMemberPath="PaymentName" SelectedValuePath="PaymentId" Width="200"/>
+
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Form of pickup" FontSize="16" FontWeight="Bold"/>
+            <ComboBox Grid.Row="3" Grid.Column="1" x:Name="DetailsPickupComboBox" ItemsSource="{Binding Pickup}" SelectedValue="{Binding Ticket.TicketPickup}" DisplayMemberPath="PickupName" SelectedValuePath="PickupId" Width="200"/>
+
+
+        </Grid>
+
+        <StackPanel Grid.Row="3" Margin="0 10 0 0">
+            <TextBlock Text="Problem description" FontSize="16" FontWeight="Bold"/>
+            <TextBox x:Name="DetailsProblemTxtBox" Width="700" Height="100" HorizontalAlignment="Left" AcceptsReturn="True" TextWrapping="Wrap" FontSize="15" Text="{Binding Ticket.TicketProblemDesc}"/>
+        </StackPanel>
+
+
+
+        <Grid Grid.Row="4" Margin="0 15 0 15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Row="0" Grid.Column="0" >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                
+                <TextBlock FontSize="14" Grid.Row="0">
+                        <TextBlock x:Name="DetailsCost2TxtBlock" Text="Total: "/>
+                        <TextBlock x:Name="DetailsTotalCostTxtBlock" />
+                    </TextBlock>
+                <Button Grid.Row="1" x:Name="DetailsAddCostBtn" Click="AddCost" Content="Add cost" Width="250" Margin="0 0 0 0"/>
+
+                <ListView x:Name="DetailsCostsListBox" Grid.Row="2" Height="310" Width="700" ItemsSource="{Binding Costs}" MouseDoubleClick="DeleteCost">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Service" Width="400" DisplayMemberBinding="{Binding CostsName}"/>
+                            <GridViewColumn Header="Price" Width="150" DisplayMemberBinding="{Binding CostAmount}"/>
+
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Grid>
+            
+            
+
+            <Grid Grid.Row="0" Grid.Column="1" Margin="0 38 0 0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+
+                <ListBox Grid.Row="0" x:Name="DetailsCommentsListBox" ItemsSource="{Binding Comments}" Height="330" Width="700">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="LightGray" BorderThickness="1" Padding="10" Margin="0 0 0 10">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding CommentsName}"/>
+                                        <TextBlock Text="  -  "/>
+                                        <TextBlock Text="{Binding CommentsCreation}"/>
+                                    </StackPanel>
+
+                                    <TextBlock Text="{Binding CommentsDescription}" TextWrapping="Wrap" Width="500" Margin="0 5 0 0"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" x:Name="DetailsCommentBlockTxtBlock">
+                    <TextBox Text="Comment" Tag="Comment" x:Name="DetailsCommentTxtBox" HorizontalAlignment="Center" Width="545" FontSize="15" AcceptsReturn="True" TextWrapping="Wrap" MaxLength="250" GotFocus="RemovePlaceholder" LostFocus="AddPlaceholder"/>
+                    <Button  Content="Add Comment" x:Name="DetailsAddCommentBtn" Click="AddComment" Width="150" />
+                </TextBlock>
+
+
+
+            </Grid>
+
+            
+        </Grid>
+
+
+        <Button Grid.Row="5" x:Name="DetailsAddTicketBtn" Click="AddTicket" Content="Add ticket" Width="150"/>
+        <Button Grid.Row="5" x:Name="DetailsUpdateTicketBtn" Click="UpdateTicket" Content="Update ticket" Width="150"/>
+        
+    </Grid>
+</Page>
